@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Properky · Coming soon</title>
+<meta name="description" content="Properky. Know your home: less unknown, understand risk, reduce uncertainty. Coming soon to the UK.">
+<meta name="theme-color" content="#0A2540">
+<meta property="og:title" content="Properky">
+<meta property="og:description" content="Know your home. Coming soon to the UK.">
+<meta property="og:url" content="https://properky.co.uk/">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://properky.co.uk/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0A2540; --blue:#8EB4CB; --orange:#FF7A1A; --orange-soft:#FF8F3F; --white:#FBFDFE; --mute:#9DB3C6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body {
+    min-height:100vh; display:flex; flex-direction:column;
+    background:radial-gradient(120% 90% at 85% 110%, #123a5f 0%, var(--ink) 55%);
+    color:var(--white); font-family:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  /* watermark key */
+  .wm { position:fixed; right:-18vmin; bottom:-30vmin; width:90vmin; height:90vmin; opacity:.06; pointer-events:none;
+        }
+  /* soft moving glow */
+  .glow { position:fixed; width:70vmin; height:70vmin; left:-20vmin; top:-25vmin; border-radius:50%; pointer-events:none;
+          background:radial-gradient(circle, rgba(142,180,203,.12) 0%, rgba(142,180,203,0) 65%); animation:drift 24s ease-in-out infinite alternate; }
+  main { flex:1; display:flex; align-items:center; justify-content:center; padding:48px 24px; position:relative; }
+  .card { max-width:760px; width:100%; text-align:center; }
+
+  .brand { display:inline-flex; align-items:center; gap:18px; }
+  .brand svg { width:76px; height:76px; flex:none; overflow:visible; }
+  .brand { perspective:400px; }
+  .spin { transform-origin:50% 50%; animation:spin 3.5s linear infinite; }
+  .wordmark { font-weight:800; font-size:clamp(46px, 9vw, 76px); letter-spacing:-.03em; line-height:1; }
+  .wordmark span { color:var(--orange); }
+
+  .status { position:fixed; top:24px; left:28px; z-index:2; display:inline-flex; align-items:center; gap:11px; padding:9px 19px; border-radius:999px;
+            background:rgba(142,180,203,.1); font-size:14px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--orange); }
+
+  h1 { margin-top:48px; font-weight:800; font-size:clamp(36px, 7vw, 64px); line-height:1.08; letter-spacing:-.03em; }
+  h1 .w { display:inline-block; }
+
+  .cycle { position:relative; height:1.5em; margin:26px auto 0; font-size:clamp(20px, 2.8vw, 26px); font-weight:600; color:var(--blue); }
+  .cycle span { position:absolute; left:0; right:0; opacity:0; animation:swap 9s ease-in-out -0.6s infinite; }
+  .cycle span:nth-child(2) { animation-delay:2.4s; } .cycle span:nth-child(3) { animation-delay:5.4s; }
+  .cycle b { color:var(--orange-soft); font-weight:800; }
+  .lead { margin:18px auto 0; max-width:600px; font-size:clamp(17px, 2.2vw, 20px); line-height:1.55; color:var(--mute); }
+  .contact { display:inline-block; margin-top:34px; padding:14px 28px; border-radius:999px; border:1.5px solid rgba(142,180,203,.55); color:var(--white);
+             text-decoration:none; font-weight:600; font-size:16px; transition:background .2s, border-color .2s; }
+  .contact:hover, .contact:focus-visible { background:rgba(142,180,203,.14); border-color:var(--blue); outline:none; }
+  footer { padding:24px; text-align:center; font-size:13px; line-height:1.6; color:#6F88A0; }
+
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(255,122,26,.6); } 70% { box-shadow:0 0 0 12px rgba(255,122,26,0); } 100% { box-shadow:0 0 0 0 rgba(255,122,26,0); } }
+  @keyframes spin { from { transform:rotateY(0); } to { transform:rotateY(360deg); } }
+  @keyframes swap { 0% { opacity:0; transform:translateY(10px); } 6%, 30% { opacity:1; transform:none; } 36%, 100% { opacity:0; transform:translateY(-10px); } }
+  @keyframes turn { to { transform:rotate(360deg); } }
+  @keyframes drift { to { transform:translate(30vmin, 20vmin); } }
+
+  @media (max-width:600px) { .status { top:16px; left:16px; font-size:13px; } main { padding-top:72px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; }
+    .wordmark, .status, h1 .w, .lead, .contact, .cycle { opacity:1; transform:none; }
+    .cycle span { opacity:0; } .cycle span:nth-child(2) { opacity:1; }
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<svg class="wm" viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="22" r="12" fill="none" stroke="#FFFFFF" stroke-width="4"/><circle cx="39" cy="22" r="12" fill="none" stroke="#8EB4CB" stroke-width="4"/><path d="M32 12.25 A12 12 0 0 1 32 31.75 A12 12 0 0 1 32 12.25 Z" fill="#FF7A1A"/><path d="M32 35 V58 M32 47 H39 M32 54 H38" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></svg>
+<p class="status"><span class="dot" aria-hidden="true"></span>Coming soon</p>
+<main>
+  <div class="card">
+    <div class="brand" role="img" aria-label="Properky">
+      <svg class="spin" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="25" cy="22" r="12" fill="none" stroke="#FFFFFF" stroke-width="4" transform="rotate(-90 25 22)"/>
+        <circle cx="39" cy="22" r="12" fill="none" stroke="#8EB4CB" stroke-width="4" transform="rotate(90 39 22)"/>
+                <path d="M32 12.25 A12 12 0 0 1 32 31.75 A12 12 0 0 1 32 12.25 Z" fill="#FF7A1A"/>
+        <path d="M32 35 V58 M32 47 H39 M32 54 H38" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark" aria-hidden="true">proper<span>ky</span></span>
+    </div>
+    <h1><span class="w w1">Know</span> <span class="w w2">your</span> <span class="w w3">home</span></h1>
+    <p class="cycle" aria-label="Less unknown, understand risk, reduce uncertainty"><span aria-hidden="true">Less <b>unknown</b></span><span aria-hidden="true">Understand <b>risk</b></span><span aria-hidden="true">Reduce <b>uncertainty</b></span></p>
+    <p class="lead">A new approach to UK property is in the making, built with leading partners and investors.</p>
+    <a class="contact" href="mailto:info@properky.co.uk">Get in touch: info@properky.co.uk</a>
+  </div>
+</main>
+<footer>
+  © 2026 Properky. All rights reserved.<br>
+  This site uses no cookies and collects no data.
+</footer>
+</body>
+</html>
